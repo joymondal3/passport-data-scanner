@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PASSPORT DATA SCANNER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PASSPORT DATA SCANNER</h1>
+  <p>Smart Passport Information Extraction System</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Upload passport</h2>
+    <div id="drop" class="drop" tabindex="0">
+      <p class="big">Drag and drop a passport image here</p>
+      <p class="small">JPG, JPEG or PNG. Photograph the data page flat, with the two MRZ lines at the bottom fully visible.</p>
+      <div class="btns">
+        <button class="btn primary" id="browse">Browse Files</button>
+        <button class="btn" id="cam">Camera Capture</button>
+      </div>
+    </div>
+    <input type="file" id="file" accept="image/jpeg,image/png" hidden>
+    <input type="file" id="camfile" accept="image/*" capture="environment" hidden>
+
+    <div id="editor" hidden>
+      <div class="stage">
+        <canvas id="view"></canvas>
+        <div id="box"></div>
+      </div>
+      <p class="small">Tip: drag on the image to select an area, then press Crop.</p>
+      <div class="tools">
+        <button class="btn" id="rl">Rotate left</button>
+        <button class="btn" id="rr">Rotate right</button>
+        <button class="btn" id="crop" disabled>Crop</button>
+        <button class="btn" id="reset">Reset image</button>
+        <label>Brightness <input type="range" id="br" min="-100" max="100" value="0"></label>
+        <label>Contrast <input type="range" id="ct" min="-100" max="100" value="0"></label>
+        <label class="chk"><input type="checkbox" id="gray"> Black and white</label>
+      </div>
+      <div class="btns">
+        <button class="btn" id="replace">Replace Image</button>
+        <button class="btn danger" id="remove">Remove Image</button>
+      </div>
+    </div>
+
+    <button class="scan" id="scan" disabled>SCAN PASSPORT</button>
+    <div id="loader" hidden><span class="spin"></span><span id="msg">Starting…</span></div>
+    <div id="error" class="error" hidden></div>
+    <p class="privacy">Privacy: your image is processed inside this browser and is never uploaded or stored. Only the OCR engine and its English language data are downloaded the first time you scan.</p>
+  </section>
+
+  <section class="card">
+    <h2>Extracted information</h2>
+    <div id="checks"></div>
+    <div id="fields"></div>
+    <div class="btns actions">
+      <button class="btn primary" id="copyAll">COPY ALL</button>
+      <button class="btn" id="copyName">COPY NAME</button>
+      <button class="btn" id="copyPass">COPY PASSPORT NUMBER</button>
+      <button class="btn" id="dl">DOWNLOAD TXT</button>
+      <button class="btn danger" id="clear">CLEAR ALL</button>
+    </div>
+    <p class="small">COPY INDIVIDUAL: use the COPY button beside each field. All fields are editable.</p>
+  </section>
+</main>
+
+<div id="toast">Copied Successfully!</div>
+
+<div id="camModal" class="modal" hidden>
+  <div class="modalBox">
+    <video id="video" autoplay playsinline muted></video>
+    <div class="btns">
+      <button class="btn primary" id="snap">Take Photo</button>
+      <button class="btn" id="camClose">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
