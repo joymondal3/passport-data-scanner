@@ -84,3 +84,22 @@
 <script src="app.js"></script>
 </body>
 </html>
+<section class="card" id="photoCard">
+  <h2>Passport-size photo</h2>
+  <div class="photoWrap">
+    <div id="photoBox" class="photoBox" tabindex="0" role="button" aria-label="Upload passport-size photo">
+      <span id="photoHint">Click or drop a photo here<br>35 × 45 mm</span>
+      <img id="photoImg" alt="Passport-size photo preview" hidden>
+    </div>
+    <div class="photoSide">
+      <div class="btns">
+        <button class="btn primary" id="photoBrowse">Browse Photo</button>
+        <button class="btn" id="photoDl" disabled>Download Photo</button>
+        <button class="btn danger" id="photoRemove" disabled>Remove Photo</button>
+      </div>
+      <p class="small">JPG, JPEG or PNG. The photo is trimmed from the centre to the 35 × 45 mm passport ratio and stays in this browser.</p>
+      <p id="photoMsg" class="small"></p>
+    </div>
+  </div>
+  <input type="file" id="photoFile" accept="image/jpeg,image/png" hidden>
+</section>
